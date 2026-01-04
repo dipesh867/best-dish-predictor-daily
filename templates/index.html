@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OLA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="#" class="logo">O<span style="color: black">L</span>A</a>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+        <li>
+          <div class="nav-search">
+            <input type="text" placeholder="Search..." />
+            <button type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>
+           <span>Predict </span> top Dish,<br />
+            Increase Your <span>SALES</span>
+          </h1>
+
+          <p>
+              Smart predictions to make menu choices effortless.<br>
+              Serve favorites that your customers will love and crave.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="{{url_for('register')}}" class="btn primary">
+                Get Started  <i class="fa-solid fa-kitchen-set"></i>
+            </a>
+            <a href="#" class="btn secondary"
+              >Learn More <i class="fa-solid fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img class="updown"
+            src="https://cdn.cpdonline.co.uk/wp-content/uploads/2023/04/28122035/Becoming-a-chef-de-partie.jpg"
+            alt="Landing Image"
+          />
+        </div>
+      </section>
+       <style>
+         :root {
+            --primary-color: #FF6F00; /* Deep Orange */
+            --light-color: #FFF3E0;
+            --text-color: #333;
+            --card-shadow: rgba(0,0,0,0.15);
+        }
+
+
+        h1 span {
+            color: #FF8F00; /* Slightly lighter orange */
+        }
+
+        /* Category Row */
+        .category-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            background: #FFD180;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px var(--card-shadow);
+        }
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+
+        .product-list {
+            width: auto;
+            display: none; /* hidden by default */
+        }
+
+        .product-list.active {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            width: 250px;
+            box-shadow: 0 6px 15px var(--card-shadow);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--card-shadow);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            margin: 15px 0;
+            font-size: 1.1em;
+            color: var(--text-color);
+        }
+        .product-flex{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: 30px;
+        }
+        .below{
+  width: 200px;      
+  border: 3px solid #ff7a18; 
+  margin: 10px auto;
+  border-radius: 5px;
+  margin-bottom: 50px;
+}
+        
+    </style>
+
+      <section class="products">
+  <h1> <span>Top</span> Dishes</h1>
+  <div class="below"></div>
+  <div class="category-row">
+    {% for category in data.keys() %}
+    <button class="category-btn" onclick="showCategory('{{ category }}')">{{ category }}</button>
+    {% endfor %}
+</div>
+
+<!-- Products Container -->
+<div class="product-container">
+    {% for category, items in data.items() %}
+    <div class="product-list" id="cat-{{ category|replace(' ','-') }}">
+        
+        <div class="product-flex">
+          {% for product in items %}
+          <div class="product-card">
+            <img src="{{ product.image }}" alt="{{ product.item }}">
+            <h3>{{ product.item }}</h3>
+          </div>
+           {% endfor %}
+        </div>
+       
+    </div>
+    {% endfor %}
+</div>
+
+</section>
+    </main>
+
+    <footer class="footer">
+      <p>this is OLA. All rights reserved.</p>
+    </footer>
+  </body>
+      <script>
+        function showCategory(category) {
+            // Hide all
+            document.querySelectorAll('.product-list').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.category-btn').forEach(el => el.classList.remove('active'));
+
+            // Show selected
+            const id = 'cat-' + category.replace(/ /g, '-');
+            document.getElementById(id).classList.add('active');
+
+            // Highlight button
+            event.currentTarget.classList.add('active');
+        }
+
+        // Optional: show first category on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstBtn = document.querySelector('.category-btn');
+            if (firstBtn) firstBtn.click();
+        });
+    </script>
+</html>

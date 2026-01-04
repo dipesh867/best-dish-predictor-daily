@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #fff7f0,
+    #ffe6d3
+  ); 
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* WRAPPER */
+.register-wrapper {
+  z-index: 5;
+  width: 960px;
+  height: 560px;
+  display: flex;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 45px 90px rgba(0,0,0,0.35);
+  background: #fff;
+   box-shadow: 0 40px 80px rgba(255,122,24,0.25);
+}
+
+/* IMAGE SIDE */
+.register-image {
+  width: 45%;
+  position: relative;
+  background: url("https://images.unsplash.com/photo-1520975916090-3105956dac38")
+              center/cover no-repeat;
+}
+
+/* ORANGE GLASS OVERLAY */
+.register-image::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255,122,24,0.85),
+    rgba(255,159,28,0.7)
+  );
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: 0.3s ease;
+  padding-bottom: 5px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.close-btn:hover {
+  background: rgba(255,255,255,0.4);
+  transform: rotate(90deg);
+}
+
+/* IMAGE TEXT */
+.image-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  color: #fff;
+  padding: 55px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.image-content h2 {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.image-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+/* FORM SIDE */
+.register-form {
+  width: 55%;
+  padding: 50px 48px;
+  background: #fff;
+}
+
+.register-form h3 {
+  font-size: 28px;
+  margin-bottom: 28px;
+  color: #2b2b2b;
+}
+
+/* FORM GROUP */
+.form-group {
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  background: #f9f9f9;
+  transition: 0.35s ease;
+}
+
+/* FOCUS EFFECT */
+.form-group input:focus,
+.form-group select:focus {
+  background: #fff;
+  border-color: #ff7a18;
+  box-shadow: 0 10px 22px rgba(255,122,24,0.25);
+}
+
+/* TWO COLUMN */
+.form-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* BUTTON */
+.register-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #ff7a18, #ff9f1c);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.35s ease;
+}
+
+.register-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(255,122,24,0.45);
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+  .register-wrapper {
+    flex-direction: column;
+    height: auto;
+    width: 94%;
+  }
+
+  .register-image,
+  .register-form {
+    width: 100%;
+  }
+
+  .register-image {
+    height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-wrapper">
+
+  <!-- IMAGE SIDE -->
+  <div class="register-image">
+
+    <!-- CLOSE BUTTON -->
+    <a href="{{ url_for('landing_page') }}" class="close-btn">×</a>
+
+    <div class="image-content">
+      <h2>Wear the Confidence</h2>
+      <p>
+        Premium T-shirts crafted for comfort, style, and bold expression.
+        Join us and redefine your everyday fashion.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORM SIDE -->
+  <div class="register-form">
+    <h3>Create Your Account</h3>
+
+    <form>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input type="text" placeholder="98XXXXXXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="Age" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" placeholder="Enter your address" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Country</label>
+          <select>
+            <option selected disabled>Select country</option>
+            <option>Nepal</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <select>
+            <option selected disabled>Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="register-btn" >Create Account</button>
+    </form>
+  </div>
+
+</div>
+
+</body>
+</html>
